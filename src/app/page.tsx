@@ -429,7 +429,7 @@ export default function BudgetDashboard() {
   const dailyAmount = toPence(settings?.daily_amount ?? 40)
 
   return (
-    <main className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-6 pb-24">
+    <main className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 p-4 sm:p-6 pb-24">
       <div className="max-w-4xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-bold">Trackr</h1>
@@ -451,8 +451,8 @@ export default function BudgetDashboard() {
         </div>
 
         {/* Today */}
-        <div className="bg-white dark:bg-gray-800 p-5 rounded-xl border dark:border-gray-700 shadow-sm flex items-center justify-between gap-4">
-          <div>
+        <div className="bg-white dark:bg-gray-800 p-5 rounded-xl border dark:border-gray-700 shadow-sm flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
             <p className="text-sm text-gray-500">Left to Spend Today</p>
             <p className={`text-2xl font-bold ${leftToday >= 0 ? 'text-emerald-500' : 'text-rose-500'}`}>
               {formatPence(leftToday)}
@@ -486,9 +486,12 @@ export default function BudgetDashboard() {
           onMove={handleMoveQuick}
         />
 
-        <div className="grid md:grid-cols-2 gap-6">
+        {/* One column on phones, two side by side from md up. grid-cols-1 (not
+            the implicit auto column) and min-w-0 keep each box to the screen
+            width instead of growing to fit long descriptions. */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* New Transaction Form */}
-          <form onSubmit={handleAddTransaction} className="bg-white dark:bg-gray-800 p-6 rounded-xl border dark:border-gray-700 shadow-sm space-y-4">
+          <form onSubmit={handleAddTransaction} className="min-w-0 bg-white dark:bg-gray-800 p-6 rounded-xl border dark:border-gray-700 shadow-sm space-y-4">
             <h3 className="text-lg font-bold">Log Transaction</h3>
 
             <div className="flex gap-4">
@@ -545,7 +548,7 @@ export default function BudgetDashboard() {
                 type="date"
                 required
                 max={today}
-                className="w-full border dark:border-gray-700 bg-transparent p-2 rounded"
+                className="block w-full min-w-0 max-w-full border dark:border-gray-700 bg-transparent p-2 rounded"
                 value={spentOn || today}
                 onChange={(e) => setSpentOn(e.target.value === today ? '' : e.target.value)}
               />
@@ -570,7 +573,7 @@ export default function BudgetDashboard() {
           </form>
 
           {/* Transaction History List */}
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-xl border dark:border-gray-700 shadow-sm">
+          <div className="min-w-0 bg-white dark:bg-gray-800 p-6 rounded-xl border dark:border-gray-700 shadow-sm">
             <h3 className="text-lg font-bold mb-4">Recent Activity</h3>
             <div className="space-y-3 max-h-[450px] overflow-y-auto">
               {transactions.map((t) => (

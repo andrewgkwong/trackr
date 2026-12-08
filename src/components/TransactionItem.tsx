@@ -82,7 +82,7 @@ export function TransactionItem({ transaction: t, maxDay, onSave, onDelete }: Pr
             type="text"
             inputMode="decimal"
             required
-            className="w-1/2 border dark:border-gray-700 bg-transparent p-2 rounded text-sm"
+            className="w-1/2 min-w-0 border dark:border-gray-700 bg-transparent p-2 rounded text-sm"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
           />
@@ -92,7 +92,7 @@ export function TransactionItem({ transaction: t, maxDay, onSave, onDelete }: Pr
             type="date"
             required
             max={maxDay}
-            className="w-1/2 border dark:border-gray-700 bg-transparent p-2 rounded text-sm"
+            className="w-1/2 min-w-0 border dark:border-gray-700 bg-transparent p-2 rounded text-sm"
             value={day}
             onChange={(e) => setDay(e.target.value)}
           />
