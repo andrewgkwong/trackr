@@ -1,5 +1,5 @@
 -- Daily allowance: idempotent catch-up + pause/resume.
--- Run this once in the Supabase SQL Editor (after transactions_rls.sql).
+-- Run this once in the Supabase SQL Editor (after 01_transactions_rls.sql).
 -- "Days" are calendar days in Europe/London.
 
 -- 1. Each allowance row records which day it is for, and a user can only
